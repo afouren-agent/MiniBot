@@ -1,0 +1,14 @@
+.env
+__pycache__/
+*.pyc
+logs/
+tmp/
+*.log
+analysis-*.md
+status-report.*
+live-roundtrip-summary.md
+live-volume-session*.json
+live-volume-session*.jsonl
+live-volume-session*.md
+dist/yellow-pro-community-operator-manual.pdf
+dist/yellow-pro-mini-bot-final-report.pdf
