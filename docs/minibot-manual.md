@@ -2,6 +2,8 @@
 
 Bot Setup And Operating Guide
 
+Independent community project for learning API trading, automation, and bot development.
+
 Download:
 
 - GitHub: https://github.com/afouren-agent/MiniBot
@@ -10,11 +12,15 @@ Download:
 
 ## Overview
 
+About this project:
+
+MiniBot is an independent, community-created educational project. It is not affiliated with or endorsed by Yellow Pro. It is intended to help participants learn API trading, automation, and bot development. You are responsible for reviewing the code and complying with the exchange’s rules.
+
 This manual is written for live testing, not for dry-run-only review. Even so, the operator must run tests, preflight checks, and a tiny roundtrip before any longer session.
 
-MiniBot is a small automation package that can help an operator run faster than manual trading. The operator chooses the configuration, decides how much balance to use, and owns every result.
+The goal of MiniBot is not to provide a winning strategy, but to provide a foundation that anyone can inspect, modify, and improve.
 
-The script can place the orders you configure, close positions, and run a timed session. If you do not know how to change settings or code, use ChatGPT, Claude, or another coding assistant to help configure it. Do not give that assistant private credentials.
+The script can place the orders you configure, close positions, and run a timed session. The operator chooses the configuration, decides how much balance to use, and owns every result. If you do not know how to change settings or code, use ChatGPT, Claude, or another coding assistant to help configure it. Do not give that assistant private credentials.
 
 ## Contents
 
@@ -23,7 +29,7 @@ The script can place the orders you configure, close positions, and run a timed 
 - Section 2 - Download, install, and use AI for setup
 - Section 3 - Verify the script before running
 - Section 4 - Run the bot live
-- Section 5 - Participation and optimization prompts
+- Section 5 - Learning, automation, and strategy prompts
 - Appendix - Checklist, what to send, and what never to send
 
 ## Basic Requirements
@@ -233,19 +239,19 @@ Emergency close:
 python3 bot.py --close-position
 ```
 
-## Section 5 - Participation And Optimization
+## Section 5 - Learning, Automation, And Strategy
 
-Manual trading is usually too slow. The practical path is to use the bot as a base, then ask AI to help tune the configuration or modify the strategy. Keep exchange rules first.
+MiniBot works best as a base for learning, automation, and strategy development. The practical path is to use the bot as a starting point, then ask AI to help tune the configuration, improve safety checks, or modify the strategy. Keep exchange rules first.
 
 Useful strategy directions:
 
 | Direction | Notes |
 | --- | --- |
 | Short live sessions | Run controlled sessions with a strict max-loss. Useful for learning behavior before increasing duration. |
-| Grid trading | Use staggered buy/sell levels around price. Can increase activity, but can lose in strong trends. |
+| Grid trading | Use staggered buy/sell levels around price. Useful for experimentation, but it can lose in strong trends. |
 | Maker-style orders | Use limit orders instead of market orders to reduce cost, but fills are not guaranteed. |
 | Inventory control | Keep exposure close to flat so the bot does not accidentally become a directional bet. |
-| Fee and fill tracking | Record actual fills, fees, and slippage so ranking volume and cost are not guessed. |
+| Fee and fill tracking | Record actual fills, fees, and slippage so activity, cost, and behavior are measured instead of guessed. |
 
 Warning: do not assume wash trading, self-trading, artificial volume, or manipulative activity is allowed. This manual does not instruct evasion or prohibited trading.
 
@@ -270,9 +276,9 @@ Flag any behavior that could look like wash trading, self-trading, or artificial
 ```
 
 ```text
-Prompt 4 - result analysis:
+Prompt 4 - session analysis:
 Analyze live-volume-session-summary.json.
-Summarize volume, loss, failed roundtrips, final positions, and what to adjust before the next run.
+Summarize session activity, loss, failed roundtrips, final positions, and what to adjust before the next run.
 ```
 
 Upgrade path:
